@@ -1,0 +1,44 @@
+@extends('layouts.admin')
+
+@section('title', 'Pengumuman — Admin')
+@section('header', 'Kelola Pengumuman')
+
+@section('content')
+<div class="flex justify-end mb-4">
+    <a href="{{ route('admin.announcements.create') }}" class="px-4 py-2 rounded-lg bg-[#0F2942] text-white text-sm font-semibold">+ Tambah Pengumuman</a>
+</div>
+
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                <tr>
+                    <th class="px-4 py-3">Judul</th>
+                    <th class="px-4 py-3">Prioritas</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-right">Aksi</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+                @forelse($announcements as $item)
+                    <tr>
+                        <td class="px-4 py-3 font-medium text-slate-900">{{ $item->title }}</td>
+                        <td class="px-4 py-3 capitalize">{{ $item->priority }}</td>
+                        <td class="px-4 py-3">{{ $item->is_published ? 'Terbit' : 'Draf' }}</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+                            <a href="{{ route('admin.announcements.edit', $item) }}" class="text-indigo-600 hover:underline font-medium">Edit</a>
+                            <form action="{{ route('admin.announcements.destroy', $item) }}" method="POST" class="inline" onsubmit="return confirm('Hapus pengumuman ini?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="text-red-600 hover:underline font-medium">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">Belum ada pengumuman.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    <div class="px-4 py-3 border-t border-slate-200">{{ $announcements->links() }}</div>
+</div>
+@endsection
