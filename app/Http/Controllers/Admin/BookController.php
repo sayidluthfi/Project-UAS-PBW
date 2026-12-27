@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Book;
+use App\Services\MediaStorageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -40,7 +41,7 @@ class BookController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('covers', 'public');
+            $data['cover_image'] = MediaStorageService::upload($request->file('cover_image'), 'covers');
         }
 
         Book::create($data);
@@ -60,7 +61,7 @@ class BookController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('covers', 'public');
+            $data['cover_image'] = MediaStorageService::upload($request->file('cover_image'), 'covers');
         }
 
         $book->update($data);

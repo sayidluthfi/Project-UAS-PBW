@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Facility;
+use App\Services\MediaStorageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -29,7 +30,7 @@ class FacilityController extends Controller
         $data['is_available'] = $request->boolean('is_available');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            $data['image'] = MediaStorageService::upload($request->file('image'), 'facilities');
         }
 
         Facility::create($data);
@@ -49,7 +50,7 @@ class FacilityController extends Controller
         $data['is_available'] = $request->boolean('is_available');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            $data['image'] = MediaStorageService::upload($request->file('image'), 'facilities');
         }
 
         $facility->update($data);

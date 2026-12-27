@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\News;
+use App\Services\MediaStorageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -31,7 +32,7 @@ class NewsController extends Controller
         $data['user_id'] = $request->user()?->id;
 
         if ($request->hasFile('thumbnail')) {
-            $data['thumbnail'] = $request->file('thumbnail')->store('news', 'public');
+            $data['thumbnail'] = MediaStorageService::upload($request->file('thumbnail'), 'news');
         }
 
         News::create($data);
@@ -52,7 +53,7 @@ class NewsController extends Controller
         $data['published_at'] = $data['is_published'] ? ($news->published_at ?? now()) : null;
 
         if ($request->hasFile('thumbnail')) {
-            $data['thumbnail'] = $request->file('thumbnail')->store('news', 'public');
+            $data['thumbnail'] = MediaStorageService::upload($request->file('thumbnail'), 'news');
         }
 
         $news->update($data);
