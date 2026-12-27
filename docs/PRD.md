@@ -4,7 +4,7 @@
 - **Mahasiswa**: Sayid Luthfi
 - **Program Studi**: Sistem Informasi Kota Cerdas (Semester III)
 - **Mata Kuliah**: Praktik Web (Dosen Pengampu: Arifin Noor Asyikin)
-- **Stack Teknologi**: Laravel (12/13), Blade, Tailwind CSS, Alpine.js, MySQL (lokal), PostgreSQL (Supabase), Vercel
+- **Stack Teknologi**: Laravel (13), Blade, Tailwind CSS, Alpine.js, MySQL (lokal), PostgreSQL (Supabase), Vercel
 
 ---
 
