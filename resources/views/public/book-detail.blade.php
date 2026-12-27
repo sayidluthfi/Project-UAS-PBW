@@ -9,15 +9,26 @@
     </a>
 
     <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">{{ $book->category }}</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $book->available_stock > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700' }}">
-                {{ $book->available_stock > 0 ? 'Tersedia (' . $book->available_stock . ' dari ' . $book->stock . ' eksemplar)' : 'Sedang Dipinjam Semua' }}
-            </span>
-        </div>
+        <div class="flex flex-col md:flex-row gap-6">
+            @if($book->cover_image)
+                <div class="w-44 shrink-0">
+                    <img src="{{ str_starts_with($book->cover_image, 'http') ? $book->cover_image : asset('storage/' . $book->cover_image) }}"
+                         alt="Sampul {{ $book->title }}"
+                         class="w-full rounded-xl border border-slate-200 shadow-sm object-cover">
+                </div>
+            @endif
+            <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">{{ $book->category }}</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $book->available_stock > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700' }}">
+                        {{ $book->available_stock > 0 ? 'Tersedia (' . $book->available_stock . ' dari ' . $book->stock . ' eksemplar)' : 'Sedang Dipinjam Semua' }}
+                    </span>
+                </div>
 
-        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">{{ $book->title }}</h1>
-        <p class="text-base text-slate-600 mt-1">Penulis: <span class="font-medium text-slate-800">{{ $book->author }}</span></p>
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">{{ $book->title }}</h1>
+                <p class="text-base text-slate-600 mt-1">Penulis: <span class="font-medium text-slate-800">{{ $book->author }}</span></p>
+            </div>
+        </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm">
             <div>
